@@ -1,19 +1,54 @@
-[![IRC](https://img.shields.io/badge/IRC-%23osm--infrastructure-brightgreen)](https://webchat.oftc.net/?channels=osm-infrastructure)
-[![Matrix](https://img.shields.io/matrix/osm-infrastructure:matrix.org?server_fqdn=matrix.org&logo=matrix)](https://matrix.to/#/#osm-infrastructure:matrix.org)
-[![Mastodon](https://img.shields.io/badge/dynamic/json?label=Mastodon&color=6364ff&query=followers_count&url=https://en.osm.town/api/v1/accounts/lookup?acct=OpenInfraMap&logo=mastodon)](https://en.osm.town/@OpenInfraMap)
+# SafetyMap3
 
-# Open Infrastructure Map
-This is the main repository for [Open Infrastructure Map](https://openinframap.org), a map showing the world's
-infrastructure from [OpenStreetMap](https://www.openstreetmap.org).
+Real-time security incident monitoring across Africa using GDELT data.
 
-![Screenshot of OpenInfraMap](./docs/screenshots/main.png)
+## Features
 
-## Translations
-We're aiming to make OpenInfraMap multilingual - if you can help translate, please
-[contribute on Weblate](https://hosted.weblate.org/engage/open-infrastructure-map/).
-[![Translation status](https://hosted.weblate.org/widget/open-infrastructure-map/multi-auto.svg)](https://hosted.weblate.org/engage/open-infrastructure-map/)
+- 🗺️ Interactive map with incident markers and heatmap visualization
+- 📊 Live feed of security incidents (terror, conflict, protest, kidnapping)
+- 🔍 Filter incidents by category
+- 📈 Safety index scoring by region
+- 🤖 AI-powered safety agent for contextual analysis
+- 📝 Community incident reporting
 
-Anyone can add a new language to Weblate - once the translation is more than 75% complete, please raise [an issue](https://github.com/openinframap/openinframap/issues) so we can enable it on the website.
+## Tech Stack
 
-## Development
-For details on how to develop Open Infrastructure Map, see the [architecture documentation](./docs/architecture.md).
+- **MapLibre GL** - Interactive mapping
+- **GDELT API** - Real-time news event data
+- **Vite** - Build tooling
+- **TypeScript** - Type safety
+
+## Getting Started
+
+```bash
+cd web
+npm install
+npm run dev
+```
+
+Open http://localhost:5173 in your browser.
+
+## Project Structure
+
+```
+web/
+├── src/
+│   ├── safetymap.ts      # Main application
+│   ├── components/       # UI components
+│   │   ├── sidebar.ts
+│   │   ├── safety-agent-modal.ts
+│   │   ├── safety-index-panel.ts
+│   │   └── report-modal.ts
+│   ├── services/         # Data services
+│   │   ├── gdelt-service.ts
+│   │   ├── ai-service.ts
+│   │   ├── safety-index-service.ts
+│   │   └── report-service.ts
+│   └── types/           # TypeScript types
+├── index.html
+└── package.json
+```
+
+## License
+
+ISC

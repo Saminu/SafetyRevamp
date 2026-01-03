@@ -1,46 +1,110 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>Open Infrastructure Map</title>
-    <meta property="og:title" content="Open Infrastructure Map" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:site" content="@openinframap" />
-    <meta name="twitter:creator" content="@russss" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="Open map of the world's electricity, telecoms, oil, and gas infrastructure, using data from OpenStreetMap."
-    />
-    <meta
-      property="og:description"
-      content="Open map of the world's electricity, telecoms, oil, and gas infrastructure, using data from OpenStreetMap."
-    />
-    <link rel="me" href="https://en.osm.town/@OpenInfraMap" />
-    <link rel="canonical" href="https://openinframap.org" />
-  </head>
-  <body>
-    <noscript>You must have Javascript enabled to view Open Infrastructure Map</noscript>
-    <div id="container" style="display: none">
-      <header>
-        <h1>Open Infrastructure Map</h1>
-        <nav>
-          <ul>
-            <li><a href="/about" data-i18n="nav.about">about</a></li>
-            <li><a href="/stats" data-i18n="nav.stats">stats</a></li>
-            <li
-              ><a
-                href="https://www.infrageomatics.com/products/osm-export"
-                target="_blank"
-                data-i18n="nav.exports"
-                >exports</a
-              >
-            </li>
-          </ul>
-        </nav>
-      </header>
-      <div id="map"></div>
+
+<head>
+  <meta charset="UTF-8" />
+  <title>SafetyMap Africa</title>
+  <meta property="og:title" content="SafetyMap Africa - Real-time Security Monitoring" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description"
+    content="Real-time security incident monitoring across Africa using GDELT data. Track abductions, protests, and security events." />
+  <meta property="og:description" content="Real-time security incident monitoring across Africa using GDELT data." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <noscript>You must have Javascript enabled to view SafetyMap Africa</noscript>
+  <div id="app">
+    <!-- Header -->
+    <header id="main-header">
+      <div class="header-left">
+        <div class="logo">
+          <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 2a10 10 0 0 1 0 20" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          <span class="logo-text">SAFETYMAP <span class="logo-region">AFRICA</span></span>
+        </div>
+        <div class="header-meta">
+          <span class="meta-tag">GRID: NIGERIA</span>
+          <span class="meta-separator">•</span>
+          <span class="meta-status live">LIVE</span>
+        </div>
+      </div>
+      <nav class="header-nav">
+        <button class="nav-btn active">MAP</button>
+        <button class="nav-btn">INDEX</button>
+      </nav>
+      <div class="header-right">
+        <button class="report-btn">+ REPORT</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <div id="main-content">
+      <!-- Sidebar -->
+      <aside id="sidebar">
+        <div class="sidebar-tabs">
+          <button class="tab-btn active">LIVE FEED <span class="tab-count">(0)</span></button>
+          <button class="tab-btn">ANALYTICS</button>
+        </div>
+        <button class="sidebar-collapse">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15,18 9,12 15,6" />
+          </svg>
+        </button>
+        <div class="feed-filters" id="feed-filters">
+          <button class="filter-btn active" data-filter="ALL">All</button>
+          <button class="filter-btn" data-filter="TERROR">Terror</button>
+          <button class="filter-btn" data-filter="CONFLICT">Conflict</button>
+          <button class="filter-btn" data-filter="PROTEST">Protest</button>
+          <button class="filter-btn" data-filter="KIDNAPPING">Kidnapping</button>
+          <button class="filter-btn refresh-btn" id="refresh-feed" title="Refresh data">↻</button>
+        </div>
+        <div id="incident-feed" class="incident-feed">
+          <!-- Incidents populated by JS -->
+        </div>
+      </aside>
+
+      <!-- Map Container -->
+      <div id="map-container">
+        <div id="map"></div>
+
+        <!-- Stats Panel -->
+        <div id="stats-panel">
+          <div class="stat-card">
+            <div class="stat-label">SUSPECTED ABDUCTIONS</div>
+            <div class="stat-value" id="abduction-count">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">ACTIVE ZONES</div>
+            <div class="stat-value accent" id="zone-count">0</div>
+          </div>
+        </div>
+
+        <!-- Timeline -->
+        <div id="timeline">
+          <span class="timeline-label">TIMELINE</span>
+          <input type="range" class="timeline-slider" min="0" max="100" value="100" />
+          <span class="timeline-date" id="timeline-range">Loading...</span>
+        </div>
+      </div>
     </div>
-    <script type="module" src="/src/index.ts"></script>
-  </body>
+
+    <!-- Safety Agent FAB -->
+    <button id="safety-agent">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 16v-4M12 8h.01" />
+      </svg>
+      <span>SAFETY AGENT</span>
+    </button>
+  </div>
+  <script type="module" src="/src/index.ts"></script>
+</body>
+
 </html>
